@@ -124,19 +124,21 @@ class LoginView extends GetView<LoginController> {
                               ),
                             ),
                             const SizedBox(height: 16),
-                            Text(
-                              'Fresh essentials, ready in minutes',
-                              style: TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.grey.shade900,
-                              ),
-                            ),
+                            Obx(() => Text(
+                                  controller.isShopkeeperMode.value ? 'Fresh essentials, sell in minutes' : 'Fresh essentials, ready in minutes',
+                                  style: TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.grey.shade900,
+                                  ),
+                                )),
                             const SizedBox(height: 6),
-                            Text(
-                              'Sign in to order groceries, drinks & local offers for fast in-store collection.',
-                              style: TextStyle(fontSize: 13, color: Colors.grey.shade600, height: 1.4),
-                            ),
+                            Obx(() => Text(
+                                  controller.isShopkeeperMode.value
+                                      ? 'Sign in to sell groceries, drinks & earn extra money as rewards.'
+                                      : 'Sign in to order groceries, drinks & local offers for fast in-store collection.',
+                                  style: TextStyle(fontSize: 13, color: Colors.grey.shade600, height: 1.4),
+                                )),
                           ],
                         ),
                       ),
@@ -246,12 +248,12 @@ class LoginView extends GetView<LoginController> {
                       const SizedBox(height: 16),
 
                       // Sign In Button using CommonButton
-                      CommonButton(
-                        text: 'Sign In as Customer',
-                        onPressed: controller.loginAsCustomer,
-                        trailingIcon: Icons.arrow_forward,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                      ),
+                      Obx(() => CommonButton(
+                            text: controller.isShopkeeperMode.value ? 'Sign in as Shopkeeper' : 'Sign In as Customer',
+                            onPressed: controller.login,
+                            trailingIcon: Icons.arrow_forward,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                          )),
                       const SizedBox(height: 16),
 
                       // Create account link
@@ -274,21 +276,21 @@ class LoginView extends GetView<LoginController> {
                       const Divider(thickness: 1, color: AppColors.dividerLight),
                       const SizedBox(height: 16),
 
-                      // Store Partner Access Section
-                      const Center(
-                        child: Text(
-                          'STORE PARTNER ACCESS',
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.2, color: AppColors.textMuted),
-                        ),
+                      // Store Partner Access / User Access Section
+                      Center(
+                        child: Obx(() => Text(
+                              controller.isShopkeeperMode.value ? 'USER ACCESS' : 'STORE PARTNER ACCESS',
+                              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.2, color: AppColors.textMuted),
+                            )),
                       ),
                       const SizedBox(height: 12),
                       OutlinedButton.icon(
-                        onPressed: controller.loginAsShopkeeper,
+                        onPressed: controller.toggleMode,
                         icon: const Icon(Icons.storefront, color: AppColors.shopkeeperText),
-                        label: const Text(
-                          'Open Shopkeeper Mode',
-                          style: TextStyle(color: AppColors.shopkeeperText, fontSize: 15),
-                        ),
+                        label: Obx(() => Text(
+                              controller.isShopkeeperMode.value ? 'Open User Mode' : 'Open Shopkeeper Mode',
+                              style: const TextStyle(color: AppColors.shopkeeperText, fontSize: 15),
+                            )),
                         style: OutlinedButton.styleFrom(
                           backgroundColor: AppColors.shopkeeperBg,
                           side: BorderSide(color: AppColors.shopkeeperBorder.withValues(alpha: 0.2), width: 1.0),

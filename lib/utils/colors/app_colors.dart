@@ -30,6 +30,8 @@ class AppColors {
   static const Color errorRed = Color(0xFFDC2626);
   static const Color textDark = Color(0xFF111827);
   static const Color textMutedDark = Color(0xFF4B5563);
+  static const Color textMutedDeep = Color(0xFF5C6B63);
+  static const Color containerLightRed = Color(0xFFFFF7ED);
 
   static const Color primaryDark = Color(0xFF4CAF50);
   static const Color secondaryDark = Color(0xFF81C784);
